@@ -496,3 +496,13 @@ footer>span,footer a{font-size:13px!important}
  z-index:1!important;max-width:none!important;max-height:none!important;
 }
 .hero-sculpture .capability-stack{position:absolute!important;z-index:3!important}
+
+
+/* Ensure the hero artwork loads above the visual background on production */
+.hero-sculpture{position:absolute!important;isolation:isolate!important}
+.hero-sculpture-art{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;object-fit:contain!important;opacity:1!important;visibility:visible!important;
+ z-index:1!important;max-width:none!important;max-height:none!important;
+}
+.hero-sculpture .capability-stack{position:absolute!important;z-index:3!important}
