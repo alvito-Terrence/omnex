@@ -344,3 +344,21 @@ footer>span,footer a{font-size:13px!important}
 @media(max-width:900px){.site-header .nav{font-size:15px!important;gap:18px!important}.hero-sculpture{right:0;width:55%;opacity:.88}.capability-stack{left:26%;width:50%;top:26%}.capability-layer{min-height:38px;padding:8px 10px}.capability-layer b{font-size:11px}}
 @media(max-width:600px){.site-header .nav{font-size:14px!important}.hero-sculpture{top:53%;right:2%;width:96%;height:45%;opacity:.92}.capability-stack{top:25%;left:30%;width:42%;gap:4px}.capability-layer{min-height:27px;padding:5px 7px;gap:5px}.capability-layer span{font-size:8px}.capability-layer b{font-size:8px}.sculpture-orbit{width:96%;height:65%}.hero{padding-bottom:65px}}
 @media(prefers-reduced-motion:reduce){.omnex-ribbon,.ribbon-back,.ribbon-front{animation:none!important}}
+
+
+/* Scroll-driven sculpture choreography */
+.hero{min-height:112vh}
+.hero-sculpture{--scroll-progress:0;transform:translate3d(0,calc(var(--scroll-progress)*-18px),0) scale(calc(1 - var(--scroll-progress)*.055));transform-origin:55% 50%;transition:opacity .2s ease}
+.hero-sculpture .omnex-ribbon{transform:rotate(calc(var(--scroll-progress)*-13deg)) scale(calc(1 - var(--scroll-progress)*.04));transform-origin:50% 50%;animation:none}
+.hero-sculpture .ribbon-back{transform:rotate(calc(var(--scroll-progress)*-8deg))}
+.hero-sculpture .ribbon-front{transform:rotate(calc(var(--scroll-progress)*11deg))}
+.hero-sculpture .capability-layer{transform:translate3d(calc((var(--scroll-progress) - .5)*var(--layer-shift,0px)),calc(var(--scroll-progress)*-9px),0) skewY(-2deg)}
+.hero-sculpture .capability-layer:nth-child(1){--layer-shift:-12px}
+.hero-sculpture .capability-layer:nth-child(2){--layer-shift:9px}
+.hero-sculpture .capability-layer:nth-child(3){--layer-shift:-8px}
+.hero-sculpture .capability-layer:nth-child(4){--layer-shift:12px}
+.hero-sculpture .capability-layer:nth-child(5){--layer-shift:-9px}
+.hero-sculpture .capability-layer:nth-child(6){--layer-shift:8px}
+.hero-sculpture.sculpture-scrolled .sculpture-orbit{opacity:.95}
+@media(max-width:600px){.hero{min-height:112vh}.hero-sculpture{transform:translate3d(0,calc(var(--scroll-progress)*-10px),0) scale(calc(1 - var(--scroll-progress)*.025))}}
+@media(prefers-reduced-motion:reduce){.hero{min-height:92vh}.hero-sculpture,.hero-sculpture .omnex-ribbon,.hero-sculpture .capability-layer{transform:none!important;transition:none!important}}
