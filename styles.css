@@ -306,3 +306,17 @@ footer>span,footer a{font-size:13px!important}
  .approach-item h3{font-size:20px!important}
  footer>span,footer a{font-size:12px!important}
 }
+
+
+/* Hero cleanup based on visual review */
+.hero .eyebrow,.hero .visual-caption{display:none!important}
+.hero-actions .button,.hero-actions .text-link{font-size:15px!important;line-height:1.4!important}
+.hero-actions .button{padding:18px 26px!important;min-height:54px;display:inline-flex;align-items:center;justify-content:center}
+.hero-actions .button span{font-size:16px!important}
+.hero-actions .text-link{font-weight:700}
+.hero-bottom{font-size:11px!important}
+@media(max-width:600px){
+ .hero-actions{gap:20px;flex-wrap:wrap}
+ .hero-actions .button,.hero-actions .text-link{font-size:14px!important}
+ .hero-actions .button{padding:16px 21px!important;min-height:50px}
+}
