@@ -123,3 +123,26 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   window.addEventListener('resize',()=>{resize();requestUpdate()},{passive:true});
   resize();requestUpdate();
 })();
+
+/* Scroll-scrub the K sculpture through the hero's visible scroll range. */
+(()=> {
+  const hero=document.querySelector('.hero');
+  const visual=document.querySelector('.hero-sculpture');
+  if(!hero||!visual)return;
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf=0;
+  const clamp=(n)=>Math.max(0,Math.min(1,n));
+  const update=()=>{
+    raf=0;
+    const rect=hero.getBoundingClientRect();
+    const travel=Math.max(1,hero.offsetHeight-window.innerHeight*.35);
+    const p=reduced?0:clamp(-rect.top/travel);
+    visual.style.setProperty('--scroll-progress',p.toFixed(4));
+    visual.classList.toggle('sculpture-scrolled',p>.04);
+    visual.setAttribute('data-scroll-progress',String(Math.round(p*100)));
+  };
+  const request=()=>{if(!raf)raf=requestAnimationFrame(update)};
+  window.addEventListener('scroll',request,{passive:true});
+  window.addEventListener('resize',request,{passive:true});
+  update();
+})();
