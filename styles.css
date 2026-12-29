@@ -362,3 +362,89 @@ footer>span,footer a{font-size:13px!important}
 .hero-sculpture.sculpture-scrolled .sculpture-orbit{opacity:.95}
 @media(max-width:600px){.hero{min-height:112vh}.hero-sculpture{transform:translate3d(0,calc(var(--scroll-progress)*-10px),0) scale(calc(1 - var(--scroll-progress)*.025))}}
 @media(prefers-reduced-motion:reduce){.hero{min-height:92vh}.hero-sculpture,.hero-sculpture .omnex-ribbon,.hero-sculpture .capability-layer{transform:none!important;transition:none!important}}
+
+
+/* Reference-match pass: bright editorial hero and dimensional ribbon treatment */
+.site-header{
+  height:100px!important;position:absolute!important;padding:0 5.5%!important;
+  background:rgba(255,255,255,.94)!important;border-bottom:1px solid #e5edf5!important;
+  backdrop-filter:blur(14px)!important
+}
+.site-header>.brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:0!important}
+.site-header>.brand .brand-logo{width:245px!important;max-height:68px!important;object-fit:contain!important}
+.site-header>.brand:after{content:"SECURE. ADVANCE. TRANSFORM.";display:block;margin:-2px 0 0 76px;color:#001B3D;font:700 11px/1.1 'Carlito',Arial,sans-serif;letter-spacing:.035em}
+.site-header .nav{color:#001B3D!important;font-size:18px!important;gap:42px!important;font-weight:700!important}
+.site-header .nav a{color:#001B3D!important}
+.site-header .nav a:hover{color:#0A78D1!important}
+.site-header .nav-cta{border:1.5px solid #0A78D1!important;border-radius:40px!important;padding:15px 26px!important;background:#fff!important}
+.site-header .nav-cta span{color:#0FC4BC!important}
+.hero{
+  min-height:900px!important;height:100vh!important;max-height:1100px!important;
+  padding:150px 6.4% 95px!important;align-items:center!important;
+  background:linear-gradient(115deg,#fbfdff 0%,#f0f7fd 52%,#eaf4fc 100%)!important
+}
+.hero-grid{display:none!important}
+.hero-copy{width:43%!important;max-width:690px!important;z-index:3!important}
+.hero h1{font-size:clamp(66px,6.7vw,112px)!important;line-height:.91!important;letter-spacing:-.075em!important;margin:0 0 30px!important;color:#001B3D!important}
+.hero h1 em{color:#0A78D1!important}
+.hero-intro{max-width:540px!important;color:#53677F!important;font-size:19px!important;line-height:1.72!important}
+.hero-actions{margin-top:42px!important;gap:34px!important}
+.hero-actions .button-primary{border-radius:40px!important;padding:19px 30px!important;min-height:66px!important;background:linear-gradient(100deg,#042C5C,#0A78D1,#0FC4BC)!important;box-shadow:0 10px 24px rgba(10,120,209,.14)!important}
+.hero-actions .text-link{font-size:16px!important;color:#001B3D!important}
+.hero-actions .text-link span{color:#0A78D1!important}
+.hero-sculpture{
+  right:1.8%!important;top:13%!important;width:57%!important;height:79%!important;
+  opacity:1!important;overflow:visible!important
+}
+.omnex-ribbon{filter:drop-shadow(0 24px 26px rgba(4,44,92,.18))!important}
+.ribbon-back{stroke-width:86!important;filter:drop-shadow(0 8px 7px rgba(0,50,110,.18))}
+.ribbon-front{stroke-width:76!important;filter:drop-shadow(0 10px 8px rgba(0,100,115,.18))}
+.capability-stack{top:24%!important;left:27%!important;width:48%!important;gap:9px!important;transform:perspective(1000px) rotateY(-10deg) rotateX(2deg)!important}
+.capability-layer{
+  min-height:56px!important;padding:12px 18px!important;gap:15px!important;
+  border:1px solid rgba(10,120,209,.25)!important;border-bottom:2px solid rgba(15,196,188,.65)!important;
+  border-radius:11px!important;
+  background:linear-gradient(105deg,rgba(255,255,255,.91),rgba(226,244,253,.72))!important;
+  box-shadow:0 9px 22px rgba(4,44,92,.10),inset 0 1px 0 #fff!important;
+  backdrop-filter:blur(14px)!important
+}
+.capability-layer:nth-child(even){margin-left:18px!important}
+.capability-layer span{font-size:11px!important}
+.capability-layer b{font-size:clamp(13px,1.1vw,17px)!important}
+.sculpture-orbit{border-color:rgba(10,120,209,.22)!important}
+.orbit-two{border-color:rgba(15,196,188,.24)!important}
+.hero-bottom{left:6.5%!important;right:auto!important;bottom:28px!important;color:#53677F!important;font-size:14px!important;letter-spacing:0!important}
+.hero-bottom span{display:flex;align-items:center;gap:14px}
+.hero-bottom span:before{content:"";width:18px;height:30px;border:2px solid #001B3D;border-radius:12px;display:inline-block;box-sizing:border-box;background:radial-gradient(circle at 50% 25%,#0A78D1 0 2px,transparent 2.5px)}
+.orb,.noise{display:none!important}
+@media(max-width:1100px){
+ .site-header .nav{gap:22px!important;font-size:16px!important}
+ .hero{padding-left:5%!important;padding-right:4%!important}
+ .hero-copy{width:45%!important}
+ .hero h1{font-size:clamp(58px,7vw,88px)!important}
+ .hero-sculpture{width:57%!important;right:0!important}
+ .capability-stack{left:25%!important;width:50%!important}
+ .capability-layer{min-height:47px!important;padding:9px 12px!important}
+}
+@media(max-width:700px){
+ .site-header{height:82px!important;padding:0 5%!important}
+ .site-header>.brand .brand-logo{width:180px!important;max-height:48px!important}
+ .site-header>.brand:after{font-size:8px!important;margin-left:55px!important}
+ .site-header .nav{top:82px!important}
+ .hero{height:auto!important;min-height:980px!important;padding:130px 7% 65px!important;display:block!important}
+ .hero-copy{width:100%!important;max-width:100%!important}
+ .hero h1{font-size:clamp(56px,12.5vw,78px)!important;line-height:.94!important;margin-bottom:20px!important}
+ .hero-intro{font-size:16px!important;max-width:500px!important}
+ .hero-actions{margin-top:25px!important;gap:20px!important}
+ .hero-actions .button-primary{min-height:54px!important;padding:15px 22px!important}
+ .hero-sculpture{position:relative!important;top:auto!important;right:auto!important;width:112%!important;height:470px!important;margin:10px -6% 0!important;opacity:1!important;transform:none!important}
+ .omnex-ribbon{width:100%!important;height:100%!important}
+ .capability-stack{top:24%!important;left:29%!important;width:48%!important;gap:5px!important}
+ .capability-layer{min-height:34px!important;padding:6px 8px!important;gap:7px!important}
+ .capability-layer span{font-size:8px!important}
+ .capability-layer b{font-size:10px!important}
+ .hero-bottom{bottom:16px!important;left:7%!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .omnex-ribbon,.ribbon-back,.ribbon-front{animation:none!important}
+}
