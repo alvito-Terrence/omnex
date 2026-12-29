@@ -255,3 +255,54 @@ footer{background:#fff!important;color:#001B3D!important;border-top:4px solid #0
 footer>span,footer a{color:#53677F!important}
 @media(max-width:900px){.site-header>.brand>img.brand-logo{width:185px!important;max-width:42vw!important}.site-header .nav{gap:20px!important}}
 @media(max-width:600px){.site-header{height:72px!important;min-height:72px!important;padding:0 6%!important}.site-header>.brand>img.brand-logo{width:165px!important;max-width:48vw!important;max-height:44px!important}.site-header .nav{display:none!important;position:absolute!important;top:72px!important;left:0!important;right:0!important;background:#fff!important;color:#001B3D!important;padding:25px 7%!important;flex-direction:column!important;align-items:flex-start!important;gap:22px!important}.site-header .nav.open{display:flex!important}.hero{min-height:850px!important;background:linear-gradient(160deg,#fff,#edf5fb)!important}.hero h1{font-size:clamp(58px,16vw,88px)!important}.hero-visual{opacity:.22!important;top:52%!important}.solution-grid{grid-template-columns:1fr!important}footer .brand-logo{width:165px!important}}
+
+
+/* Typography readability refinement — desktop, tablet and mobile */
+html{font-size:16px}
+body{font-size:17px;line-height:1.7}
+p{font-size:16px;line-height:1.8}
+.section-kicker,.eyebrow,.overline{font-size:12px!important;line-height:1.5;letter-spacing:.14em!important;font-weight:700}
+.nav{font-size:15px!important}
+.hero-intro{font-size:18px!important;line-height:1.8!important}
+.hero-bottom{font-size:11px!important;letter-spacing:.12em!important}
+.visual-caption{font-size:11px!important;letter-spacing:.12em!important}
+.ticker-track{font-size:14px!important;letter-spacing:.1em!important}
+.ecosystem-heading p{font-size:16px!important;line-height:1.8!important}
+.ecosystem-label{font-size:11px!important;letter-spacing:.1em!important}
+.ecosystem-center-label{font-size:14px!important}
+.ecosystem-center-label span{font-size:10px!important}
+.ecosystem-footer{font-size:10px!important;letter-spacing:.12em!important}
+.intro-bottom p,.section-heading>p{font-size:17px!important;line-height:1.85!important}
+.card-top{font-size:11px!important;letter-spacing:.12em!important}
+.solution-card h3{font-size:25px!important;line-height:1.2!important}
+.solution-card p{font-size:16px!important;line-height:1.75!important}
+.solution-card>a{font-size:14px!important}
+.industry-row span{font-size:11px!important;letter-spacing:.1em!important}
+.approach-item>b{font-size:13px!important}
+.approach-item h3{font-size:23px!important}
+.approach-item p{font-size:16px!important;line-height:1.8!important}
+.contact-bottom p,.contact-bottom a{font-size:16px!important;line-height:1.7!important}
+footer>span,footer a{font-size:13px!important}
+@media(max-width:900px){
+ body{font-size:16px}
+ .section-kicker,.eyebrow,.overline{font-size:11px!important}
+ .hero-intro{font-size:17px!important}
+ .ecosystem-heading p,.intro-bottom p,.section-heading>p,.solution-card p,.approach-item p{font-size:15px!important}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ p{font-size:15px;line-height:1.75}
+ .section-kicker,.eyebrow,.overline{font-size:10px!important;letter-spacing:.12em!important}
+ .hero-intro{font-size:16px!important}
+ .hero-bottom{font-size:9px!important}
+ .visual-caption{font-size:9px!important}
+ .ticker-track{font-size:11px!important}
+ .ecosystem-label{font-size:8px!important}
+ .ecosystem-footer{font-size:8px!important}
+ .intro-bottom p,.section-heading>p,.solution-card p,.approach-item p{font-size:15px!important}
+ .solution-card h3{font-size:23px!important}
+ .solution-card>a{font-size:13px!important}
+ .industry-row span{font-size:9px!important}
+ .approach-item h3{font-size:20px!important}
+ footer>span,footer a{font-size:12px!important}
+}
