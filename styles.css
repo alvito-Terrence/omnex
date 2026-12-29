@@ -506,3 +506,33 @@ footer>span,footer a{font-size:13px!important}
  z-index:1!important;max-width:none!important;max-height:none!important;
 }
 .hero-sculpture .capability-stack{position:absolute!important;z-index:3!important}
+
+
+/* OMNEX native layered sculpture: all artwork is vector, not a screenshot */
+.hero-sculpture{isolation:isolate;overflow:visible}
+.omnex-stack-svg{position:absolute;left:-1%;top:2%;width:67%;height:96%;overflow:visible;z-index:1;filter:drop-shadow(0 18px 24px rgba(4,44,92,.18))}
+.stack-layer{transform-box:fill-box;transform-origin:center;transition:transform .08s linear}
+.layer-1{transform:translateY(calc(var(--scroll-progress,0)*-8px))}
+.layer-2{transform:translateY(calc(var(--scroll-progress,0)*-17px))}
+.layer-3{transform:translateY(calc(var(--scroll-progress,0)*-26px))}
+.layer-4{transform:translateY(calc(var(--scroll-progress,0)*-35px))}
+.layer-5{transform:translateY(calc(var(--scroll-progress,0)*-44px))}
+.layer-6{transform:translateY(calc(var(--scroll-progress,0)*-53px))}
+.hero-sculpture .capability-stack{left:48%!important;top:24%!important;width:49%!important;gap:10px!important;z-index:4!important;transform:none!important}
+.hero-sculpture .capability-layer{min-height:55px!important;border-radius:11px!important;transform:translateX(calc(var(--scroll-progress,0)*5px))!important}
+.hero-sculpture .capability-layer:nth-child(even){margin-left:0!important}
+.hero-sculpture .sculpture-orbit{z-index:0}
+@media(max-width:900px){
+ .omnex-stack-svg{left:-4%;width:67%}
+ .hero-sculpture .capability-stack{left:44%!important;width:54%!important;top:27%!important;gap:7px!important}
+ .hero-sculpture .capability-layer{min-height:43px!important;padding:8px 10px!important}
+}
+@media(max-width:600px){
+ .hero-sculpture{height:470px!important}
+ .omnex-stack-svg{left:-5%;top:5%;width:73%;height:90%}
+ .hero-sculpture .capability-stack{left:43%!important;top:26%!important;width:55%!important;gap:5px!important}
+ .hero-sculpture .capability-layer{min-height:32px!important;padding:5px 7px!important;gap:5px!important}
+ .hero-sculpture .capability-layer span{font-size:8px!important}
+ .hero-sculpture .capability-layer b{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){.stack-layer,.hero-sculpture .capability-layer{transition:none!important;transform:none!important}}
