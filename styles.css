@@ -758,3 +758,12 @@ footer>span,footer a{font-size:13px!important}
  .industry-detail p{font-size:14px}
  .industry-capabilities span{font-size:10px;padding:5px 8px}
 }
+
+
+/* Continuous white signal knob linking each industry domain */
+.industry-row{position:relative!important;isolation:isolate}
+.industry-row:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(130,168,198,.22);pointer-events:none}
+.industry-flow-trail{position:absolute;z-index:2;left:0;top:-1px;height:3px;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(15,196,188,.05),#0FC4BC 72%,#fff);box-shadow:0 0 10px rgba(15,196,188,.5),0 0 22px rgba(10,120,209,.22);pointer-events:none}
+.industry-flow-dot{position:absolute;z-index:3;left:0;top:-5px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #dffeff;box-shadow:0 0 0 4px rgba(15,196,188,.13),0 0 13px 4px rgba(15,196,188,.55),0 0 25px rgba(10,120,209,.5);transform:translateX(-50%);pointer-events:none;transition:left .12s linear;will-change:left}
+.industry-row span.active:before{display:none}
+@media(prefers-reduced-motion:reduce){.industry-flow-dot{transition:none!important}}
