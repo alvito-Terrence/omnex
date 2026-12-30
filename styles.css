@@ -574,3 +574,15 @@ footer>span,footer a{font-size:13px!important}
 @media(max-width:700px){
   .hero-ribbon{width:72.8%!important;height:279.5px!important;right:auto!important;top:auto!important;margin:12px auto 0!important}
 }
+
+
+/* Smooth, restrained depth and light response for cursor interaction */
+.hero-ribbon img{
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),filter .22s ease-out;
+  filter:drop-shadow(0 20px 30px rgba(4,44,92,.16))
+         drop-shadow(0 0 22px rgba(15,196,188,var(--ribbon-glow,.12)));
+  will-change:transform;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-ribbon img{transition:none!important;transform:none!important}
+}
