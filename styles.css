@@ -726,3 +726,35 @@ footer>span,footer a{font-size:13px!important}
  .industry-story .industry-story-inner{position:relative}
  .industry-visual svg *,.industry-detail *{animation:none!important;transition:none!important}
 }
+
+
+/* Refinement: stronger typography, fluid scene changes and distinct industry visuals */
+.industry-detail{min-height:190px;grid-template-columns:minmax(0,1fr) 220px;gap:30px}
+.industry-eyebrow{font-size:12px;letter-spacing:.16em;margin-bottom:12px}
+.industry-detail h3{font-size:clamp(27px,2.65vw,38px);line-height:1.12;letter-spacing:-.04em;margin-bottom:12px}
+.industry-detail p{font-size:clamp(15px,1.25vw,18px);line-height:1.55;margin-bottom:15px}
+.industry-capability-label{font-size:10px;margin-bottom:9px}
+.industry-capabilities{gap:8px}
+.industry-capabilities span{font-size:12px;padding:7px 11px}
+.industry-visual{width:210px;height:155px}
+.industry-visual svg{filter:drop-shadow(0 0 12px rgba(15,196,188,.10))}
+.industry-visual .visual-orbit{transform-origin:110px 80px;animation:industry-orbit 24s linear infinite}
+.industry-visual .visual-shape{transition:all .8s cubic-bezier(.2,.75,.2,1)}
+.industry-visual .visual-links path{transition:all .7s ease}
+.industry-detail.is-changing .industry-detail-copy{animation:industry-copy-in .72s cubic-bezier(.2,.75,.2,1) both}
+.industry-detail.is-changing .industry-visual{animation:industry-visual-in .9s cubic-bezier(.16,1,.3,1) both}
+.industry-detail.is-changing .industry-capabilities span{animation:industry-tag-in .55s cubic-bezier(.2,.75,.2,1) both}
+.industry-detail.is-changing .industry-capabilities span:nth-child(2){animation-delay:.07s}
+.industry-detail.is-changing .industry-capabilities span:nth-child(3){animation-delay:.14s}
+@keyframes industry-tag-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.industry-visual[data-scene="1"] .visual-orbit{animation-duration:10s}
+.industry-visual[data-scene="2"] .visual-orbit{animation-duration:16s;animation-direction:reverse}
+.industry-visual[data-scene="3"] .visual-orbit{animation-duration:30s}
+.industry-visual[data-scene="4"] .visual-orbit{animation-duration:13s;animation-direction:reverse}
+@media(max-width:760px){
+ .industry-detail{grid-template-columns:minmax(0,1fr) 105px;min-height:190px;gap:10px}
+ .industry-visual{width:105px;height:110px}
+ .industry-detail h3{font-size:clamp(22px,5vw,28px)}
+ .industry-detail p{font-size:14px}
+ .industry-capabilities span{font-size:10px;padding:5px 8px}
+}
