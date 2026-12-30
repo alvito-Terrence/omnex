@@ -75,18 +75,32 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     const rx=(mobile?width*.34:Math.min(width*.36,230))*scale,ry=rx*.34,depth=18*scale;
     glow(cx,base,rx*1.65,'rgba(43,123,170,.14)');
     const layers=[
-      {name:'foundation',offset:0,sep:0,accent:'rgba(89,194,220,.65)',kind:'server',rx:1.0},
-      {name:'network',offset:-1,sep:64,accent:'rgba(77,232,225,.8)',kind:'network',rx:.9},
-      {name:'security',offset:-2,sep:128,accent:'rgba(199,255,77,.72)',kind:'shield',rx:.82},
-      {name:'intelligence',offset:-3,sep:192,accent:'rgba(165,140,255,.8)',kind:'ai',rx:.73}
+      {name:'Integrated Security Systems',offset:0,sep:0,accent:'rgba(89,194,220,.65)',kind:'server',rx:1.00},
+      {name:'IT Infrastructure & Cloud',offset:-1,sep:58,accent:'rgba(77,232,225,.8)',kind:'network',rx:.94},
+      {name:'Cybersecurity',offset:-2,sep:116,accent:'rgba(199,255,77,.72)',kind:'shield',rx:.88},
+      {name:'Managed Security Services',offset:-3,sep:174,accent:'rgba(165,140,255,.8)',kind:'ai',rx:.82},
+      {name:'Digital & Emerging Technologies',offset:-4,sep:232,accent:'rgba(89,194,220,.72)',kind:'network',rx:.76},
+      {name:'AI & Automation',offset:-5,sep:290,accent:'rgba(199,255,77,.78)',kind:'ai',rx:.70}
     ];
-    const spread=clamp(p)* (mobile?.88:1);
+    const spread=clamp(p)*(mobile?.88:1);
     layers.forEach((layer,i)=>{
       const separation=layer.sep*spread*scale;
       const y=base+layer.offset*separation;
       const localRx=rx*layer.rx;
+      const visibility=clamp((height*.94-y)/Math.max(1,height*.18),0,1);
       ctx.save();ctx.globalAlpha=.98;
       drawPlate(cx,y,localRx,ry*layer.rx,depth,layer.accent,layer.kind);
+      // Each discipline label is attached to its own layer and travels with it.
+      const labelSide=i%2===0?1:-1;
+      const labelX=cx+labelSide*(localRx*.72+18*scale);
+      const labelY=y+2*scale;
+      ctx.globalAlpha=visibility;
+      ctx.font='600 '+Math.max(8,Math.min(11,10*scale))+'px Arial';
+      ctx.textAlign=labelSide===1?'left':'right';
+      ctx.textBaseline='middle';
+      ctx.fillStyle='#dceaf7';
+      ctx.shadowColor='rgba(15,196,188,.25)';ctx.shadowBlur=8;
+      ctx.fillText(layer.name,labelX,labelY,Math.max(75,width*.31));
       ctx.restore();
       if(p>.08){
         const y0=y+ry*layer.rx+depth;
@@ -94,12 +108,6 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
         line([cx+localRx*.65,y0],[cx+localRx*.65,y0+separation*.48],'rgba(133,177,205,.25)',1);
       }
     });
-    const coreY=base-3*192*spread*scale-ry*.8;
-    if(p>.55){
-      const a=(p-.55)/.45;
-      glow(cx,coreY,70*scale,'rgba(77,232,225,'+(0.12+a*.18)+')');
-      ctx.textAlign='center';ctx.fillStyle='rgba(245,250,255,'+a+')';ctx.font='700 '+(mobile?13:16)+'px Arial';ctx.fillText('OMNEX',cx,coreY+4);
-    }
     // Subtle orbital connections become clearer as the stack opens.
     ctx.globalAlpha=.16+.42*p;ctx.setLineDash([3,7]);ctx.strokeStyle='#4de8e1';ctx.beginPath();ctx.ellipse(cx,base-ry*.15,rx*1.24,ry*1.1,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
   };
