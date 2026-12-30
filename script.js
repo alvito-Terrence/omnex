@@ -222,12 +222,31 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  ];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let active=-1,raf=0;
+ const flowDot=document.createElement('i');
+ flowDot.className='industry-flow-dot';
+ flowDot.setAttribute('aria-hidden','true');
+ const flowTrail=document.createElement('i');
+ flowTrail.className='industry-flow-trail';
+ flowTrail.setAttribute('aria-hidden','true');
+ const row=document.getElementById('industry-row');
+ if(row){row.append(flowTrail,flowDot);}
  const render=()=>{
   raf=0;
   const rect=section.getBoundingClientRect();
   const total=Math.max(1,section.offsetHeight-window.innerHeight);
   const progress=Math.max(0,Math.min(1,-rect.top/total));
-  const index=Math.min(4,Math.floor(progress*5));
+  const scenePosition=progress*4;
+  const index=Math.min(4,Math.floor(scenePosition));
+  if(row&&nav.length){
+   const first=nav[0],last=nav[nav.length-1];
+   const start=first.offsetLeft+first.offsetWidth/2;
+   const end=last.offsetLeft+last.offsetWidth/2;
+   const x=start+(end-start)*(scenePosition/4);
+   flowDot.style.left=x+'px';
+   flowTrail.style.left=start+'px';
+   flowTrail.style.width=Math.max(0,x-start)+'px';
+   flowDot.style.opacity='1';
+  }
   if(index===active)return;
   active=index;
   const scene=scenes[index];
