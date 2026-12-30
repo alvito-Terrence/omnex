@@ -586,3 +586,9 @@ footer>span,footer a{font-size:13px!important}
 @media(prefers-reduced-motion:reduce){
   .hero-ribbon img{transition:none!important;transform:none!important}
 }
+
+
+/* Extend the ecosystem scroll journey to approximately four viewport lengths */
+.ecosystem-scroll{height:500vh!important}
+@media(max-width:600px){.ecosystem-scroll{height:500vh!important}}
+@media(prefers-reduced-motion:reduce){.ecosystem-scroll{height:auto!important}}
