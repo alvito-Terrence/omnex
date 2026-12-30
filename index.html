@@ -40,6 +40,20 @@
   <filter id="plateShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#b8ffff" opacity=".8"/></pattern>
  </defs>
+ <defs>
+  <linearGradient id="omnexRibbon" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#00d8dc"/><stop offset=".22" stop-color="#087bd5"/><stop offset=".52" stop-color="#003b9a"/><stop offset=".76" stop-color="#087bd5"/><stop offset="1" stop-color="#00d4bd"/>
+  </linearGradient>
+  <linearGradient id="ribbonHighlight" x1="0" y1="0" x2="1" y2="0">
+   <stop stop-color="#a6ffff"/><stop offset=".32" stop-color="#16baff"/><stop offset=".7" stop-color="#0753b8"/><stop offset="1" stop-color="#7affed"/>
+  </linearGradient>
+  <filter id="ribbonGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+ </defs>
+ <!-- Continuous sculptural blue-teal ribbon surrounding the six capability plates -->
+ <path d="M250 565 C90 520 54 350 112 205 C160 84 290 24 420 52 C548 80 615 194 584 310 C563 388 505 421 528 485 C550 548 632 530 640 476" fill="none" stroke="#00c9d6" stroke-width="94" stroke-linecap="round" opacity=".28" filter="url(#ribbonGlow)"/>
+ <path d="M250 565 C90 520 54 350 112 205 C160 84 290 24 420 52 C548 80 615 194 584 310 C563 388 505 421 528 485 C550 548 632 530 640 476" fill="none" stroke="url(#omnexRibbon)" stroke-width="76" stroke-linecap="round"/>
+ <path d="M250 565 C90 520 54 350 112 205 C160 84 290 24 420 52 C548 80 615 194 584 310 C563 388 505 421 528 485 C550 548 632 530 640 476" fill="none" stroke="url(#ribbonHighlight)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+ <path d="M250 565 C90 520 54 350 112 205 C160 84 290 24 420 52 C548 80 615 194 584 310 C563 388 505 421 528 485 C550 548 632 530 640 476" fill="none" stroke="#061c54" stroke-width="2" stroke-linecap="round" opacity=".55" transform="translate(0 8)"/>
  <g class="stack-layer layer-6" filter="url(#plateShadow)"><path d="M70 485 Q80 470 100 470 L390 470 Q410 470 425 485 L515 530 Q530 540 510 552 L245 610 Q225 615 205 606 L75 535 Q50 520 70 485Z" fill="url(#plateBlue)" stroke="#31cfff" stroke-width="3"/><path d="M92 490 L390 490 L490 535 L225 590 L85 520Z" fill="url(#dots)" opacity=".85"/><g stroke="#b9ffff" stroke-width="2" opacity=".8"><path d="M130 520l65 28 55-20 65 16 80-30M180 500l35 18 40-12 35 14 60-20"/></g></g>
  <g class="stack-layer layer-5" filter="url(#plateShadow)"><path d="M48 395 Q60 380 82 380 L375 380 Q395 380 410 395 L500 440 Q515 450 495 462 L230 520 Q210 525 190 516 L55 445 Q30 430 48 395Z" fill="url(#plateBlue)" stroke="#20c6ef" stroke-width="3"/><path d="M95 410l50 24 35-16 50 20 42-18 50 15 55-24" fill="none" stroke="#49fff0" stroke-width="4"/><rect x="245" y="420" width="55" height="34" rx="5" fill="#0b477e" stroke="#55fff0" stroke-width="3"/><path d="M255 428h35M255 437h35" stroke="#a9ffff" stroke-width="2"/></g>
  <g class="stack-layer layer-4" filter="url(#plateShadow)"><path d="M62 310 Q75 295 96 295 L385 295 Q405 295 420 310 L510 355 Q525 365 505 377 L240 435 Q220 440 200 431 L70 360 Q45 345 62 310Z" fill="url(#plateTeal)" stroke="#a2fff2" stroke-width="3"/><path d="M95 340 Q150 300 205 340 T315 340 T430 340" fill="none" stroke="#d1fff8" stroke-width="3"/><path d="M95 350 Q150 310 205 350 T315 350 T430 350" fill="none" stroke="#eaffff" stroke-width="1.5" opacity=".65"/></g>
