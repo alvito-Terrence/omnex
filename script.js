@@ -83,8 +83,9 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
       {name:'AI & Automation',offset:-5,sep:290,accent:'rgba(199,255,77,.78)',kind:'ai',rx:.70}
     ];
     const spread=clamp(p)*(mobile?.88:1);
+    const layerGap=(14+58*spread)*scale;
     layers.forEach((layer,i)=>{
-      const separation=layer.sep*spread*scale;
+      const separation=layerGap;
       const y=base+layer.offset*separation;
       const localRx=rx*layer.rx;
       const visibility=clamp((height*.94-y)/Math.max(1,height*.18),0,1);
