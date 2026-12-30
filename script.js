@@ -145,3 +145,16 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  window.addEventListener('resize',request,{passive:true});
  update();
 })();
+
+/* Gentle pointer-responsive motion on the original OMNEX ribbon artwork */
+(()=>{
+ const stage=document.querySelector('.hero-ribbon');
+ const art=stage?.querySelector('img');
+ if(!stage||!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  art.style.transform='rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-2px)';
+ });
+ stage.addEventListener('pointerleave',()=>{art.style.transform='rotateX(0) rotateY(0) translateY(0)'});
+})();
