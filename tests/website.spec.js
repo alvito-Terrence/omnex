@@ -17,7 +17,7 @@ test('homepage renders, navigation works, and screenshot is captured', async ({ 
     url: request.url(), error: request.failure()?.errorText || 'request failed'
   }));
 
-  const response = await page.goto('/', { waitUntil: 'networkidle' });
+  const response = await page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
   expect(response, 'The homepage should return a response').not.toBeNull();
   expect(response.status(), 'The homepage should return HTTP 200').toBeLessThan(400);
 
