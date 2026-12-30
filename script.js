@@ -193,3 +193,56 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  window.addEventListener('resize',updateScroll,{passive:true});
  updateScroll();
 })();
+
+
+/* Scroll-driven OMNEX industry showcase */
+(()=>{
+ const section=document.querySelector('.industry-story');
+ const panel=document.querySelector('.industry-detail');
+ if(!section||!panel)return;
+ const scenes=[
+  {eyebrow:'PUBLIC SECTOR',headline:'Building smarter, more secure government.',description:'Connected services, secure infrastructure and intelligent public platforms.',capabilities:['Cybersecurity','Cloud infrastructure','Digital transformation']},
+  {eyebrow:'ENERGY & UTILITIES',headline:'Protecting the systems that power progress.',description:'Resilient operational environments, connected assets and intelligent infrastructure monitoring.',capabilities:['OT & network security','Infrastructure resilience','Managed monitoring']},
+  {eyebrow:'FINANCIAL SERVICES',headline:'Trust, secured by intelligence.',description:'Secure financial infrastructure, intelligent protection and data resilience.',capabilities:['Cybersecurity','Cloud infrastructure','Data protection']},
+  {eyebrow:'ENTERPRISE',headline:'Connecting technology with business ambition.',description:'Integrated platforms, modern infrastructure and automation that help organisations work smarter.',capabilities:['Enterprise platforms','Cloud & connectivity','AI & automation']},
+  {eyebrow:'CRITICAL INFRASTRUCTURE',headline:'Keeping critical operations connected and protected.',description:'Integrated security and resilient digital infrastructure for essential facilities and networks.',capabilities:['Integrated security','Network resilience','Operational monitoring']}
+ ];
+ const eyebrow=document.getElementById('industry-eyebrow');
+ const headline=document.getElementById('industry-headline');
+ const description=document.getElementById('industry-description');
+ const capabilities=document.getElementById('industry-capabilities');
+ const visual=document.getElementById('industry-visual');
+ const nav=[...document.querySelectorAll('#industry-row [data-industry]')];
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active=-1,raf=0;
+ const render=()=>{
+  raf=0;
+  const rect=section.getBoundingClientRect();
+  const total=Math.max(1,section.offsetHeight-window.innerHeight);
+  const progress=Math.max(0,Math.min(1,-rect.top/total));
+  const index=Math.min(4,Math.floor(progress*5));
+  if(index===active)return;
+  active=index;
+  const scene=scenes[index];
+  panel.classList.remove('is-changing');
+  void panel.offsetWidth;
+  eyebrow.textContent=scene.eyebrow;
+  headline.textContent=scene.headline;
+  description.textContent=scene.description;
+  capabilities.replaceChildren(...scene.capabilities.map(label=>{const tag=document.createElement('span');tag.textContent=label;return tag;}));
+  visual.dataset.scene=String(index);
+  visual.style.setProperty('--scene-hue',String(index*18));
+  panel.classList.add('is-changing');
+  nav.forEach((item,i)=>{item.classList.toggle('active',i===index);item.setAttribute('aria-current',i===index?'step':'false')});
+ };
+ const request=()=>{if(!raf)raf=requestAnimationFrame(render)};
+ window.addEventListener('scroll',request,{passive:true});
+ window.addEventListener('resize',request,{passive:true});
+ nav.forEach(item=>item.addEventListener('click',()=>{
+  const index=Number(item.dataset.industry);
+  const start=section.getBoundingClientRect().top+window.scrollY;
+  const travel=Math.max(1,section.offsetHeight-window.innerHeight);
+  window.scrollTo({top:start+travel*((index+.08)/5),behavior:reduced?'auto':'smooth'});
+ }));
+ render();
+})();
