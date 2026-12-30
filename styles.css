@@ -536,3 +536,26 @@ footer>span,footer a{font-size:13px!important}
  .hero-sculpture .capability-layer b{font-size:9px!important}
 }
 @media(prefers-reduced-motion:reduce){.stack-layer,.hero-sculpture .capability-layer{transition:none!important;transform:none!important}}
+
+
+/* OMNEX hero: use the supplied original transparent ribbon artwork unchanged */
+.hero-ribbon{
+  position:absolute;z-index:1;right:4.5%;top:13%;width:55%;height:78%;
+  display:grid;place-items:center;pointer-events:auto;perspective:1000px;
+}
+.hero-ribbon img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 20px 28px rgba(4,44,92,.13));
+  transform:translate3d(0,0,0) rotateX(0) rotateY(0);
+  transition:transform .35s ease-out;will-change:transform;
+}
+.hero-copy{z-index:2!important}
+@media(max-width:1100px){
+ .hero-ribbon{right:1%;width:57%;height:70%;top:17%}
+}
+@media(max-width:700px){
+ .hero{min-height:1040px!important}
+ .hero-ribbon{position:relative;right:auto;top:auto;width:112%;height:430px;margin:12px -6% 0}
+ .hero-ribbon img{width:100%;height:100%}
+}
+@media(prefers-reduced-motion:reduce){.hero-ribbon img{transition:none!important}}
