@@ -146,15 +146,27 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  update();
 })();
 
-/* Gentle pointer-responsive motion on the original OMNEX ribbon artwork */
+/* Cursor-reactive motion on the original OMNEX ribbon artwork */
 (()=>{
  const stage=document.querySelector('.hero-ribbon');
  const art=stage?.querySelector('img');
  if(!stage||!art||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- stage.addEventListener('pointermove',e=>{
+ let frame=0;
+ const move=e=>{
   const r=stage.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  art.style.transform='rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-2px)';
- });
- stage.addEventListener('pointerleave',()=>{art.style.transform='rotateX(0) rotateY(0) translateY(0)'});
+  const x=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2));
+  const y=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));
+  if(frame)cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>{
+   art.style.transform='perspective(900px) rotateX('+(-y*6)+'deg) rotateY('+(x*7)+'deg) translate3d('+(x*5)+'px,'+(y*4-3)+'px,10px) scale(1.025)';
+   stage.style.setProperty('--ribbon-glow',String(.12+Math.hypot(x,y)*.09));
+  });
+ };
+ const reset=()=>{
+  if(frame)cancelAnimationFrame(frame);
+  art.style.transform='perspective(900px) rotateX(0deg) rotateY(0deg) translate3d(0,0,0) scale(1)';
+  stage.style.setProperty('--ribbon-glow','.12');
+ };
+ stage.addEventListener('pointermove',move,{passive:true});
+ stage.addEventListener('pointerleave',reset,{passive:true});
 })();
