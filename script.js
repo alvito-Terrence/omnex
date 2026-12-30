@@ -213,6 +213,13 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  const capabilities=document.getElementById('industry-capabilities');
  const visual=document.getElementById('industry-visual');
  const nav=[...document.querySelectorAll('#industry-row [data-industry]')];
+ const visualArt=[
+  '<svg viewBox="0 0 220 160" role="presentation"><g class="visual-orbit"><ellipse cx="110" cy="80" rx="78" ry="35"/><ellipse cx="110" cy="80" rx="78" ry="35" transform="rotate(60 110 80)"/><ellipse cx="110" cy="80" rx="78" ry="35" transform="rotate(120 110 80)"/></g><path class="visual-shape" d="M110 35 L151 80 L110 125 L69 80 Z"/><g class="visual-links"><path d="M110 80 L110 18 M110 80 L185 80 M110 80 L110 142 M110 80 L35 80"/></g><g class="visual-nodes"><circle cx="110" cy="18" r="4"/><circle cx="185" cy="80" r="4"/><circle cx="110" cy="142" r="4"/><circle cx="35" cy="80" r="4"/></g><circle class="visual-core" cx="110" cy="80" r="12"/></svg>',
+  '<svg viewBox="0 0 220 160" role="presentation"><path class="visual-links" d="M25 105 L65 82 L100 100 L140 48 L194 65 M65 82 L55 35 L100 18 L140 48 L165 120 L194 65 M100 100 L85 140 L165 120"/><path class="visual-shape" d="M22 105 Q70 12 110 80 T198 65" stroke-dasharray="5 5"/><g class="visual-nodes"><circle cx="25" cy="105" r="5"/><circle cx="65" cy="82" r="5"/><circle cx="100" cy="100" r="5"/><circle cx="140" cy="48" r="5"/><circle cx="194" cy="65" r="5"/><circle cx="165" cy="120" r="5"/></g><circle class="visual-core" cx="110" cy="80" r="15"/></svg>',
+  '<svg viewBox="0 0 220 160" role="presentation"><g class="visual-orbit"><circle cx="110" cy="80" r="62"/><circle cx="110" cy="80" r="47"/></g><path class="visual-shape" d="M110 25 L155 43 L150 96 Q110 135 70 96 L65 43 Z"/><path class="visual-links" d="M91 78 L105 92 L133 61"/><g class="visual-nodes"><circle cx="110" cy="25" r="4"/><circle cx="155" cy="43" r="4"/><circle cx="150" cy="96" r="4"/><circle cx="70" cy="96" r="4"/></g><circle class="visual-core" cx="110" cy="80" r="8"/></svg>',
+  '<svg viewBox="0 0 220 160" role="presentation"><g class="visual-orbit"><rect x="35" y="28" width="150" height="104" rx="10"/><rect x="52" y="42" width="116" height="76" rx="7"/></g><path class="visual-shape" d="M72 80 L110 48 L148 80 L110 112 Z"/><g class="visual-links"><path d="M110 48 V18 M148 80 H202 M110 112 V142 M72 80 H18"/></g><g class="visual-nodes"><circle cx="110" cy="18" r="4"/><circle cx="202" cy="80" r="4"/><circle cx="110" cy="142" r="4"/><circle cx="18" cy="80" r="4"/></g><circle class="visual-core" cx="110" cy="80" r="10"/></svg>',
+  '<svg viewBox="0 0 220 160" role="presentation"><g class="visual-orbit"><circle cx="110" cy="80" r="67"/><circle cx="110" cy="80" r="52" stroke-dasharray="4 5"/></g><path class="visual-shape" d="M110 24 L158 43 L158 91 Q158 119 110 139 Q62 119 62 91 L62 43 Z"/><path class="visual-links" d="M110 24 V139 M62 43 L158 91 M158 43 L62 91"/><g class="visual-nodes"><circle cx="110" cy="24" r="4"/><circle cx="158" cy="43" r="4"/><circle cx="158" cy="91" r="4"/><circle cx="62" cy="91" r="4"/><circle cx="62" cy="43" r="4"/></g><circle class="visual-core" cx="110" cy="80" r="11"/></svg>'
+ ];
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let active=-1,raf=0;
  const render=()=>{
@@ -231,6 +238,7 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   description.textContent=scene.description;
   capabilities.replaceChildren(...scene.capabilities.map(label=>{const tag=document.createElement('span');tag.textContent=label;return tag;}));
   visual.dataset.scene=String(index);
+  visual.innerHTML=visualArt[index];
   visual.style.setProperty('--scene-hue',String(index*18));
   panel.classList.add('is-changing');
   nav.forEach((item,i)=>{item.classList.toggle('active',i===index);item.setAttribute('aria-current',i===index?'step':'false')});
