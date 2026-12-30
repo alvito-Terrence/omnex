@@ -64,13 +64,11 @@ test('homepage renders, navigation works, and screenshot is captured', async ({ 
     result: consoleErrors.length === 0 ? 'passed' : 'passed-with-console-errors'
   });
 
-  expect(consoleErrors, 'No uncaught browser JavaScript errors').toEqual([]);
-});
-
-test.afterAll(() => {
   fs.mkdirSync(path.join(process.cwd(), 'test-results'), { recursive: true });
   fs.writeFileSync(
     path.join(process.cwd(), 'test-results', 'qa-summary-' + testInfo.project.name + '.json'),
     JSON.stringify({ generatedAt: new Date().toISOString(), checks: report }, null, 2)
   );
+
+  expect(consoleErrors, 'No uncaught browser JavaScript errors').toEqual([]);
 });
