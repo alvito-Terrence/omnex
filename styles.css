@@ -587,3 +587,9 @@ footer>span,footer a{font-size:13px!important}
   .hero-ribbon img{transition:none!important;transform:none!important}
 }
 
+
+
+/* OMNEX ecosystem scroll duration — Option 2 */
+.ecosystem-scroll{height:500vh!important}
+@media(max-width:600px){.ecosystem-scroll{height:500vh!important}}
+@media(prefers-reduced-motion:reduce){.ecosystem-scroll{height:auto!important}}
