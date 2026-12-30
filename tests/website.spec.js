@@ -70,7 +70,7 @@ test('homepage renders, navigation works, and screenshot is captured', async ({ 
 test.afterAll(() => {
   fs.mkdirSync(path.join(process.cwd(), 'test-results'), { recursive: true });
   fs.writeFileSync(
-    path.join(process.cwd(), 'test-results', 'qa-summary.json'),
+    path.join(process.cwd(), 'test-results', 'qa-summary-' + testInfo.project.name + '.json'),
     JSON.stringify({ generatedAt: new Date().toISOString(), checks: report }, null, 2)
   );
 });
