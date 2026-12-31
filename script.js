@@ -155,43 +155,50 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
  update();
 })();
 
-/* Combined cursor and scroll-responsive motion for the OMNEX ribbon */
+/* Continuous fluid motion with cursor-responsive movement for the original OMNEX ribbon */
 (()=>{
  const stage=document.querySelector('.hero-ribbon');
  const art=stage?.querySelector('img');
- const hero=document.querySelector('.hero');
- if(!stage||!art||!hero)return;
+ if(!stage||!art)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let pointerX=0,pointerY=0,scrollP=0,frame=0;
+ let pointerX=0,pointerY=0,targetX=0,targetY=0,scrollP=0,raf=0,last=0;
  const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
- const render=()=>{
-  frame=0;
+ const animate=(now)=>{
+  raf=0;
   if(reduced)return;
-  const x=pointerX,y=pointerY,p=scrollP;
-  const tiltX=-y*5,tiltY=x*6+p*5;
-  const moveX=x*4,moveY=y*3+p*34;
-  const rotate=p*3;
-  const scale=1+Math.abs(x)*.008+p*.012;
-  art.style.transform='perspective(900px) rotateX('+tiltX+'deg) rotateY('+tiltY+'deg) rotateZ('+rotate+'deg) translate3d('+moveX+'px,'+moveY+'px,8px) scale('+scale+')';
-  stage.style.setProperty('--ribbon-glow',String(.12+Math.hypot(x,y)*.07+p*.08));
+  const t=now*.001;
+  // Smoothly ease toward the cursor so the artwork feels buoyant rather than rigid.
+  pointerX+=(targetX-pointerX)*.055;
+  pointerY+=(targetY-pointerY)*.055;
+  const waveA=Math.sin(t*.72),waveB=Math.sin(t*1.13+1.4),waveC=Math.cos(t*.48+.7);
+  const hover=Math.hypot(pointerX,pointerY);
+  const floatY=waveA*5+waveB*2.4+scrollP*10;
+  const floatX=waveC*3.5;
+  const rotateZ=waveB*1.05+pointerX*2.8;
+  const rotateY=pointerX*7+waveC*1.4;
+  const rotateX=-pointerY*5+waveA*1.2;
+  const skewX=pointerX*1.15+waveB*.45;
+  const scale=1+waveA*.004+hover*.003;
+  art.style.transform='perspective(1000px) translate3d('+(floatX+pointerX*7)+'px,'+(floatY+pointerY*5)+'px,0) rotateX('+rotateX+'deg) rotateY('+rotateY+'deg) rotateZ('+rotateZ+'deg) skewX('+skewX+'deg) scale('+scale+')';
+  stage.style.setProperty('--ribbon-glow',String(.13+hover*.12+(waveA+1)*.025));
+  stage.style.setProperty('--ribbon-flow',String(.5+.5*waveB));
+  raf=requestAnimationFrame(animate);
  };
- const request=()=>{if(!frame)frame=requestAnimationFrame(render)};
- const updateScroll=()=>{
-  const rect=hero.getBoundingClientRect();
-  const travel=Math.max(1,hero.offsetHeight+window.innerHeight*.35);
-  scrollP=clamp((window.innerHeight*.35-rect.top)/travel,0,1);
+ const request=()=>{if(!raf)raf=requestAnimationFrame(animate)};
+ const updatePointer=e=>{
+  const r=stage.getBoundingClientRect();
+  targetX=clamp(((e.clientX-r.left)/Math.max(1,r.width)-.5)*2,-1,1);
+  targetY=clamp(((e.clientY-r.top)/Math.max(1,r.height)-.5)*2,-1,1);
   request();
  };
- stage.addEventListener('pointermove',e=>{
+ stage.addEventListener('pointermove',updatePointer,{passive:true});
+ stage.addEventListener('pointerleave',()=>{targetX=0;targetY=0;request()},{passive:true});
+ window.addEventListener('scroll',()=>{
   const r=stage.getBoundingClientRect();
-  pointerX=clamp(((e.clientX-r.left)/r.width-.5)*2,-1,1);
-  pointerY=clamp(((e.clientY-r.top)/r.height-.5)*2,-1,1);
+  scrollP=clamp((window.innerHeight-r.top)/Math.max(1,window.innerHeight+r.height),0,1);
   request();
  },{passive:true});
- stage.addEventListener('pointerleave',()=>{pointerX=0;pointerY=0;request()},{passive:true});
- window.addEventListener('scroll',updateScroll,{passive:true});
- window.addEventListener('resize',updateScroll,{passive:true});
- updateScroll();
+ if(!reduced)request();
 })();
 
 
