@@ -168,12 +168,12 @@ document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
   if(reduced)return;
   const t=now*.001;
   // Smoothly ease toward the cursor so the artwork feels buoyant rather than rigid.
-  pointerX+=(targetX-pointerX)*.055;
-  pointerY+=(targetY-pointerY)*.055;
-  const waveA=Math.sin(t*.72),waveB=Math.sin(t*1.13+1.4),waveC=Math.cos(t*.48+.7);
+  pointerX+=(targetX-pointerX)*.085;
+  pointerY+=(targetY-pointerY)*.085;
+  const waveA=Math.sin(t*1.02),waveB=Math.sin(t*1.58+1.4),waveC=Math.cos(t*.72+.7);
   const hover=Math.hypot(pointerX,pointerY);
-  const floatY=waveA*5+waveB*2.4+scrollP*10;
-  const floatX=waveC*3.5;
+  const floatY=waveA*7+waveB*3.2+scrollP*12;
+  const floatX=waveC*4.5;
   const rotateZ=waveB*1.05+pointerX*2.8;
   const rotateY=pointerX*7+waveC*1.4;
   const rotateX=-pointerY*5+waveA*1.2;
