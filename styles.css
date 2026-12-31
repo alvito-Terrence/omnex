@@ -782,3 +782,26 @@ footer>span,footer a{font-size:13px!important}
 .industry-visual .enterprise-icon .visual-shape{fill:rgba(10,120,209,.07)}
 .industry-visual .critical-icon .visual-shape{fill:rgba(15,196,188,.08)}
 @keyframes industry-icon-reveal{from{opacity:.25;transform:translateY(8px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+
+/* Continuous, organic movement for the supplied OMNEX ribbon artwork */
+.hero-ribbon{overflow:visible;--ribbon-flow:.5}
+.hero-ribbon img{
+ transform-origin:50% 50%;
+ transition:filter .45s ease-out;
+ will-change:transform,filter;
+ filter:drop-shadow(0 20px 30px rgba(4,44,92,.16))
+         drop-shadow(0 0 calc(16px + var(--ribbon-flow, .5)*14px) rgba(15,196,188,var(--ribbon-glow,.16)));
+}
+.hero-ribbon:after{
+ content:"";
+ position:absolute;inset:8% 9%;
+ z-index:-1;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(15,196,188,.10),rgba(10,120,209,.035) 42%,transparent 72%);
+ filter:blur(24px);
+ opacity:calc(.45 + var(--ribbon-flow,.5)*.25);
+ transform:scale(1.02, .92);
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-ribbon img{transform:none!important;transition:none!important;will-change:auto}
+}
